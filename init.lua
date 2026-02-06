@@ -265,15 +265,15 @@ require('lazy').setup({
                 },
 
                 ts_ls = {
-                    init_options = vue_ts_plugin_location and {
+                    init_options = {
                         plugins = {
                             {
                                 name = '@vue/typescript-plugin',
-                                location = vue_ts_plugin_location,
+                                location = mason_root .. '/packages/vue-language-server/node_modules/@vue/language-server',
                                 languages = { 'vue' },
                             },
                         },
-                    } or nil,
+                    },
                     filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' },
                 },
 
