@@ -58,7 +58,7 @@ vim.o.updatetime = 250
 vim.o.timeoutlen = 300
 
 -- Completion UX
-vim.o.completeopt = "menuone, noselect"
+vim.o.completeopt = "menuone,noselect"
 
 -- Colors
 vim.o.termguicolors = true
