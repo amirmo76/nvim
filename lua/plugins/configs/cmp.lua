@@ -3,8 +3,8 @@ local cmp = require 'cmp'
 local cmp_ui = {
   icons = true,
   lspkind_text = true,
-  style = 'default',           -- default/flat_light/flat_dark/atom/atom_colored
-  border_color = 'grey_fg',    -- only applicable for "default" style, use color names from base30 variables
+  style = 'default', -- default/flat_light/flat_dark/atom/atom_colored
+  border_color = 'grey_fg', -- only applicable for "default" style, use color names from base30 variables
   selected_item_bg = 'simple', -- colored / simple
 }
 local cmp_style = cmp_ui.style
@@ -14,6 +14,7 @@ local field_arrangement = {
   atom_colored = { 'kind', 'abbr', 'menu' },
 }
 
+---@diagnostic disable-next-line: unused-local
 local formatting_style = {
   -- default fields order i.e completion word + item.kind + item.kind icons
   fields = field_arrangement[cmp_style] or { 'abbr', 'kind', 'menu' },
@@ -29,7 +30,7 @@ local formatting_style = {
     else
       icon = cmp_ui.lspkind_text and (' ' .. icon .. ' ') or icon
       item.kind =
-          string.format('%s %s', icon, cmp_ui.lspkind_text and item.kind or '')
+        string.format('%s %s', icon, cmp_ui.lspkind_text and item.kind or '')
     end
 
     return item
@@ -58,7 +59,7 @@ local options = {
     completion = {
       side_padding = (cmp_style ~= 'atom' and cmp_style ~= 'atom_colored')
           and 1
-          or 0,
+        or 0,
       winhighlight = 'Normal:CmpPmenu,CursorLine:CmpSel,Search:None',
       scrollbar = false,
     },
@@ -165,9 +166,7 @@ return {
       select = true,
     },
     ['<Tab>'] = cmp.mapping(function(fallback)
-      if cmp.visible() then
-        cmp.select_next_item()
-      elseif require('luasnip').expand_or_jumpable() then
+      if require('luasnip').expand_or_jumpable() then
         vim.fn.feedkeys(
           vim.api.nvim_replace_termcodes(
             '<Plug>luasnip-expand-or-jump',
@@ -185,9 +184,7 @@ return {
       's',
     }),
     ['<S-Tab>'] = cmp.mapping(function(fallback)
-      if cmp.visible() then
-        cmp.select_prev_item()
-      elseif require('luasnip').jumpable(-1) then
+      if require('luasnip').jumpable(-1) then
         vim.fn.feedkeys(
           vim.api.nvim_replace_termcodes(
             '<Plug>luasnip-jump-prev',
