@@ -10,7 +10,7 @@ return {
     null_ls.builtins.formatting.prettierd,
   },
   on_attach = function(client, bufnr)
-    if client.supports_method 'textDocument/formatting' then
+    if vim.lsp.client.supports_method(client, 'textDocument/formatting') then
       vim.api.nvim_clear_autocmds {
         group = augroup,
         buffer = bufnr,
